@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fixed Deposit</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <h2>🏦 Fixed Deposit</h2>
+
+    <!-- CREATE FD -->
+    <div class="card">
+        <h3>Create FD</h3>
+
+        <form method="POST" action="/create_fd">
+            <input type="number" name="amount" placeholder="Amount" required>
+            
+            <select name="duration">
+                <option value="6">6 Months</option>
+                <option value="12">12 Months</option>
+                <option value="24">24 Months</option>
+            </select>
+
+            <button>Create FD</button>
+        </form>
+    </div>
+
+    <!-- FD LIST -->
+    <div class="card">
+        <h3>Your FDs</h3>
+
+        {% for fd in fds %}
+            <p>
+                ₹{{ fd.amount }} → ₹{{ "%.2f"|format(fd.maturity_amount) }}  
+                ({{ fd.duration }} months @ {{ fd.interest_rate }}%)
+            </p>
+        {% endfor %}
+    </div>
+
+    <br>
+    <a href="/dashboard">⬅ Back</a>
+
+</div>
+
+</body>
+</html>

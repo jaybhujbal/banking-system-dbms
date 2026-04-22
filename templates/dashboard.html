@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h2>Welcome, {{ user.first_name }} 👋</h2>
+        <p>Account No: {{ user.account_number }}</p>
+        <a href="/logout">
+            <button style="float:right;">Logout</button>
+        </a>
+    </div>
+
+    <!-- BALANCE CARD -->
+    <div class="card balance-card">
+        <h3>Total Balance</h3>
+        <h1>₹ {{ "%.2f"|format(user.balance) }}</h1>
+    </div>
+
+    <!-- ACTION CARDS -->
+    <div class="card-container">
+
+        <!-- My Cards -->
+        <div class="card action-card">
+            <h3>💳 My Cards</h3>
+            <p>View your debit/credit cards</p>
+            <button>View</button>
+        </div>
+
+        <!-- Loan -->
+        <div class="card action-card">
+            <h3>💰 Take Loan</h3>
+            <p>Apply for instant loan</p>
+            <button>Apply</button>
+        </div>
+
+        <!-- Transfer -->
+        <a href="/transfer_page">
+            <div class="card action-card">
+                <h3>🔁 Transfer Money</h3>
+                <p>Send money securely</p>
+                <button>Transfer</button>
+            </div>
+        </a>
+
+        <!-- Transactions -->
+        <a href="/transactions">
+            <div class="card action-card">
+                <h3>📜 Transactions</h3>
+                <p>View full transaction history</p>
+                <button>View</button>
+            </div>
+        </a>
+
+
+    </div>
+    <a href="/fd">
+    <div class="card action-card">
+        <h3>🏦 Fixed Deposit</h3>
+        <p>Create and manage FD</p>
+        <button>Open</button>
+    </div>
+</a>
+
+</div>
+
+</body>
+</html>

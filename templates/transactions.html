@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transaction History</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .container {
+            padding: 30px;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table th, .table td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        .table th {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .credit {
+            color: #00ff9f;
+        }
+
+        .debit {
+            color: #ff4d4d;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📜 Transaction History</h2>
+    <p>Account: {{ user.account_number }}</p>
+
+    <table class="table">
+        <tr>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Date</th>
+        </tr>
+
+        {% for t in transactions %}
+        <tr>
+            <td class="{{ t.type }}">{{ t.type.upper() }}</td>
+            <td>₹ {{ t.amount }}</td>
+            <td>{{ t.sender_account }}</td>
+            <td>{{ t.receiver_account }}</td>
+            <td>{{ t.timestamp.strftime("%Y-%m-%d %H:%M") }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+    <a href="/dashboard">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
