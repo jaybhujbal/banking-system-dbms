@@ -88,4 +88,4 @@ def generate_users(n=400):
 
 if __name__ == "__main__":
     with app.app_context():
-        generate_users(400)
+        generate_users(500)
